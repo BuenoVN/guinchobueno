@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guincho Bueno 24 Horas | Reboque e Guincho em Todo o Brasil</title>
+    <meta name="description" content="Precisa de guincho ou reboque? Atendimento 24 horas para carros, motos, vans e carretos. Solicite seu orçamento online para qualquer lugar do Brasil!">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS v4 CDN -->
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+    
+    <!-- Custom Theme / Styles for Tailwind v4 compiler -->
+    <style type="tailwindcss">
+        @import "tailwindcss";
+
+        @theme {
+            --color-brand-dark: #000000;
+            --color-brand-gray: #06080d;
+            --color-brand-light: #0d0f15;
+            --color-brand-yellow: #facc15;
+            --color-brand-yellow-hover: #eab308;
+            --color-brand-whatsapp: #25d366;
+            --color-brand-whatsapp-hover: #20ba5a;
+            
+            --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            
+            --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+            --animate-float: float 4s ease-in-out infinite;
+            --animate-glow: glow 2s ease-in-out infinite alternate;
+        }
+    </style>
+
+    <!-- Standard CSS to ensure dark theme backgrounds and high legibility -->
+    <style>
+        /* Strict global overrides for true black/dark grey aesthetic */
+        html, body {
+            background-color: #000000 !important;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(250, 204, 21, 0.08) 0%, transparent 60%),
+                radial-gradient(circle at 0% 100%, rgba(37, 211, 102, 0.02) 0%, transparent 40%) !important;
+            background-attachment: fixed !important;
+            color: #ffffff !important;
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        }
+
+        /* Structural sections forced to black/near-black */
+        header, footer, section, div.bg-brand-dark, section.bg-brand-dark {
+            background-color: #000000 !important;
+        }
+
+        /* Dark Gray sections (Differentials, Form, Bottom CTA) */
+        section.bg-brand-gray, div.bg-brand-gray, .bg-brand-gray {
+            background-color: #06080d !important;
+        }
+
+        /* High contrast text legibility overrides */
+        p, span, li, label, .text-slate-300, .text-slate-400 {
+            color: #e2e8f0 !important; /* Bright off-white */
+        }
+
+        /* Headings legibility */
+        h1, h2, h3, h4, h5, h6 {
+            color: #ffffff !important;
+        }
+
+        /* Brand Yellow highlights */
+        .text-brand-yellow, span.text-brand-yellow, h1 span {
+            color: #facc15 !important;
+        }
+
+        /* WhatsApp green buttons styling */
+        .bg-brand-whatsapp {
+            background-color: #25d366 !important;
+            color: #000000 !important;
+        }
+        .bg-brand-whatsapp span, .bg-brand-whatsapp svg {
+            color: #000000 !important;
+            fill: #000000 !important;
+        }
+        .bg-brand-whatsapp:hover {
+            background-color: #20ba5a !important;
+        }
+
+        /* Glassmorphism elements */
+        .glass-header {
+            background-color: rgba(0, 0, 0, 0.9) !important;
+            backdrop-filter: blur(12px) !important;
+            -webkit-backdrop-filter: blur(12px) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+        }
+
+        .glass-card {
+            background-color: rgba(6, 8, 13, 0.85) !important;
+            backdrop-filter: blur(10px) !important;
+            -webkit-backdrop-filter: blur(10px) !important;
+            border: 1px solid rgba(255, 255, 255, 0.08) !important;
+            transition: all 0.3s ease;
+        }
+        
+        .glass-card:hover {
+            border-color: rgba(250, 204, 21, 0.3) !important;
+            transform: translateY(-4px);
+        }
+
+        .glass-input {
+            background-color: rgba(0, 0, 0, 0.7) !important;
+            border: 1px solid rgba(255, 255, 255, 0.15) !important;
+            color: #ffffff !important;
+        }
+
+        .glass-input:focus {
+            border-color: #facc15 !important;
+            box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.2) !important;
+        }
+
+        /* Custom animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 8px rgba(250, 204, 21, 0.4), 0 0 15px rgba(250, 204, 21, 0.2);
+            }
+            to {
+                box-shadow: 0 0 20px rgba(250, 204, 21, 0.7), 0 0 30px rgba(250, 204, 21, 0.5);
+            }
+        }
+
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .animate-glow {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        /* Custom dynamic scroll animations class */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .scroll-animate.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+    
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body class="bg-brand-dark text-slate-100 font-sans min-h-screen antialiased">
+
+    <!-- 🚨 TOP ALERT BANNER -->
+    <div class="bg-brand-yellow text-brand-dark text-xs sm:text-sm font-extrabold py-2 px-4 text-center tracking-wide shadow-md z-50 relative animate-pulse-slow">
+        <span class="inline-flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-600 animate-ping"></span>
+            ATENDIMENTO DE EMERGÊNCIA 24 HORAS: ORÇAMENTOS PARA QUALQUER LUGAR DO BRASIL!
+        </span>
+    </div>
+
+    <!-- 🌐 NAVBAR / HEADER -->
+    <header class="sticky top-0 z-40 glass-header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo Section -->
+            <a href="#inicio" class="flex items-center gap-3 group">
+                <div class="h-14 w-14 rounded-xl bg-white overflow-hidden p-1 flex items-center justify-center shadow-md shadow-brand-yellow/10 transition-transform duration-300 group-hover:scale-105">
+                    <img src="./ChatGPT%20Image%201%20de%20jul.%20de%202026,%2015_29_53.png" alt="Guincho Bueno Logo" class="h-full w-full object-contain">
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xl font-extrabold tracking-wider text-brand-yellow font-sans leading-none uppercase">Guincho Bueno</span>
+                    <span class="text-[10px] text-slate-400 font-medium tracking-widest mt-1">REBOQUE & CARRETOS 24H</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center gap-8 font-semibold text-sm">
+                <a href="#inicio" class="text-slate-300 hover:text-brand-yellow transition-colors duration-200">Início</a>
+                <a href="#diferenciais" class="text-slate-300 hover:text-brand-yellow transition-colors duration-200">Diferenciais</a>
+                <a href="#resgates" class="text-slate-300 hover:text-brand-yellow transition-colors duration-200">Galeria</a>
+                <a href="#orcamento" class="text-slate-300 hover:text-brand-yellow transition-colors duration-200">Orçamento</a>
+                <a href="#faq" class="text-slate-300 hover:text-brand-yellow transition-colors duration-200">Dúvidas</a>
+            </nav>
+
+            <!-- CTA Desktop Button -->
+            <div class="hidden sm:flex items-center gap-4">
+                <a href="https://api.whatsapp.com/send?phone=5511975167172&text=Ol%C3%A1%20Guincho%20Bueno!%20Preciso%20de%20um%20guincho%20de%20emerg%C3%AAncia." 
+                   target="_blank" 
+                   id="nav-cta-whatsapp"
+                   class="bg-brand-whatsapp hover:bg-brand-whatsapp-hover text-brand-dark font-extrabold px-5 py-2.5 rounded-full flex items-center gap-2 shadow-lg shadow-brand-whatsapp/20 transition-all duration-300 hover:-translate-y-0.5">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 640 640">
+                        <path d="M476.9 161.1C435 119.1 379.2 96 319.9 96C197.5 96 97.9 195.6 97.9 318C97.9 357.1 108.1 395.3 127.5 429L96 544L213.7 513.1C246.1 530.8 282.6 540.1 319.8 540.1L319.9 540.1C442.2 540.1 544 440.5 544 318.1C544 258.8 518.8 203.1 476.9 161.1zM319.9 502.7C286.7 502.7 254.2 493.8 225.9 477L219.2 473L149.4 491.3L168 423.2L163.6 416.2C145.1 386.8 135.4 352.9 135.4 318C135.4 216.3 218.2 133.5 320 133.5C369.3 133.5 415.6 152.7 450.4 187.6C485.2 222.5 506.6 268.8 506.5 318.1C506.5 419.9 421.6 502.7 319.9 502.7zM421.1 364.5C415.6 361.7 388.3 348.3 383.2 346.5C378.1 344.6 374.4 343.7 370.7 349.3C367 354.9 356.4 367.3 353.1 371.1C349.9 374.8 346.6 375.3 341.1 372.5C308.5 356.2 287.1 343.4 265.6 306.5C259.9 296.7 271.3 297.4 281.9 276.2C283.7 272.5 282.8 269.3 281.4 266.5C280 263.7 268.9 236.4 264.3 225.3C259.8 214.5 255.2 216 251.8 215.8C248.6 215.6 244.9 215.6 241.2 215.6C237.5 215.6 231.5 217 226.4 222.5C221.3 228.1 207 241.5 207 268.8C207 296.1 226.9 322.5 229.6 326.2C232.4 329.9 268.7 385.9 324.4 410C359.6 425.2 373.4 426.5 391 423.9C401.7 422.3 423.8 410.5 428.4 397.5C433 384.5 433 373.4 431.6 371.1C430.3 368.6 426.6 367.2 421.1 364.5z"/>
+                    </svg>
+                    <span>Falar no WhatsApp</span>
+                </a>
+            </div>
+
+            <!-- Hamburger Button (Mobile) -->
+            <button id="menu-btn" class="md:hidden text-slate-300 hover:text-brand-yellow focus:outline-none transition-colors duration-200">
+                <svg class="w-7.5 h-7.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-dark/95 border-b border-white/5 py-4 px-6 flex flex-col gap-4 font-semibold text-center transition-all duration-300">
+            <a href="#inicio" class="py-2 text-slate-300 hover:text-brand-yellow border-b border-white/5">Início</a>
+            <a href="#diferenciais" class="py-2 text-slate-300 hover:text-brand-yellow border-b border-white/5">Diferenciais</a>
+            <a href="#resgates" class="py-2 text-slate-300 hover:text-brand-yellow border-b border-white/5">Galeria</a>
+            <a href="#orcamento" class="py-2 text-slate-300 hover:text-brand-yellow border-b border-white/5">Orçamento</a>
+            <a href="#faq" class="py-2 text-slate-300 hover:text-brand-yellow border-b border-white/5">Dúvidas</a>
+            <a href="https://api.whatsapp.com/send?phone=5511975167172&text=Ol%C3%A1%20Guincho%20Bueno!%20Preciso%20de%20um%20guincho%20de%20emerg%C3%AAncia." 
+               target="_blank"
+               id="mobile-cta-whatsapp"
+               class="bg-brand-whatsapp text-brand-dark font-extrabold py-3 rounded-full flex items-center justify-center gap-2 shadow-md mt-2">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 640 640">
+                    <path d="M476.9 161.1C435 119.1 379.2 96 319.9 96C197.5 96 97.9 195.6 97.9 318C97.9 357.1 108.1 395.3 127.5 429L96 544L213.7 513.1C246.1 530.8 282.6 540.1 319.8 540.1L319.9 540.1C442.2 540.1 544 440.5 544 318.1C544 258.8 518.8 203.1 476.9 161.1zM319.9 502.7C286.7 502.7 254.2 493.8 225.9 477L219.2 473L149.4 491.3L168 423.2L163.6 416.2C145.1 386.8 135.4 352.9 135.4 318C135.4 216.3 218.2 133.5 320 133.5C369.3 133.5 415.6 152.7 450.4 187.6C485.2 222.5 506.6 268.8 506.5 318.1C506.5 419.9 421.6 502.7 319.9 502.7zM421.1 364.5C415.6 361.7 388.3 348.3 383.2 346.5C378.1 344.6 374.4 343.7 370.7 349.3C367 354.9 356.4 367.3 353.1 371.1C349.9 374.8 346.6 375.3 341.1 372.5C308.5 356.2 287.1 343.4 265.6 306.5C259.9 296.7 271.3 297.4 281.9 276.2C283.7 272.5 282.8 269.3 281.4 266.5C280 263.7 268.9 236.4 264.3 225.3C259.8 214.5 255.2 216 251.8 215.8C248.6 215.6 244.9 215.6 241.2 215.6C237.5 215.6 231.5 217 226.4 222.5C221.3 228.1 207 241.5 207 268.8C207 296.1 226.9 322.5 229.6 326.2C232.4 329.9 268.7 385.9 324.4 410C359.6 425.2 373.4 426.5 391 423.9C401.7 422.3 423.8 410.5 428.4 397.5C433 384.5 433 373.4 431.6 371.1C430.3 368.6 426.6 367.2 421.1 364.5z"/>
+                </svg>
+                <span>Chamar no WhatsApp</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- 🚀 HERO SECTION -->
+    <section id="inicio" class="relative overflow-hidden pt-12 pb-20 md:py-32 flex items-center">
+        <!-- Background graphics -->
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(250,204,21,0.08),transparent_50%)]"></div>
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-brand-yellow/5 rounded-full blur-3xl"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                <!-- Text Content -->
+                <div class="lg:col-span-7 flex flex-col gap-6 text-center lg:text-left">
+                    <span class="inline-flex items-center gap-2 bg-brand-yellow/10 text-brand-yellow font-extrabold text-xs sm:text-sm px-4 py-1.5 rounded-full border border-brand-yellow/20 self-center lg:self-start tracking-wider uppercase">
+                        🚚 SERVIÇO NACIONAL DE REBOQUE
+                    </span>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6.5xl font-extrabold tracking-tight text-white leading-tight">
+                        Precisa de Guincho? <br>
+                        <span class="bg-gradient-to-r from-brand-yellow to-amber-500 bg-clip-text text-transparent">Atendimento 24 Horas</span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0">
+                        Oferecemos serviços rápidos e seguros de reboque, guincho e carretos para motos, carros, vans e utilitários. Solicite seu orçamento para <strong>qualquer lugar do Brasil</strong> com tranquilidade e garantia de melhor preço.
+                    </p>
+                    
+                    <!-- CTAs -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mt-2">
+                        <a href="https://api.whatsapp.com/send?phone=5511975167172&text=Ol%C3%A1%20Guincho%20Bueno!%20Estou%20com%20uma%20emerg%C3%AAncia%20e%20preciso%20de%20guincho." 
+                           target="_blank"
+                           id="hero-cta-whatsapp"
+                           class="w-full sm:w-auto bg-brand-whatsapp hover:bg-brand-whatsapp-hover text-brand-dark font-extrabold text-lg px-8 py-4 rounded-xl flex items-center justify-center gap-3 shadow-xl shadow-brand-whatsapp/10 transition-all duration-300 hover:-translate-y-1 hover:scale-102">
+                            <svg class="w-6 h-6 fill-current" viewBox="0 0 640 640">
+                                <path d="M476.9 161.1C435 119.1 379.2 96 319.9 96C197.5 96 97.9 195.6 97.9 318C97.9 357.1 108.1 395.3 127.5 429L96 544L213.7 513.1C246.1 530.8 282.6 540.1 319.8 540.1L319.9 540.1C442.2 540.1 544 440.5 544 318.1C544 258.8 518.8 203.1 476.9 161.1zM319.9 502.7C286.7 502.7 254.2 493.8 225.9 477L219.2 473L149.4 491.3L168 423.2L163.6 416.2C145.1 386.8 135.4 352.9 135.4 318C135.4 216.3 218.2 133.5 320 133.5C369.3 133.5 415.6 152.7 450.4 187.6C485.2 222.5 506.6 268.8 506.5 318.1C506.5 419.9 421.6 502.7 319.9 502.7zM421.1 364.5C415.6 361.7 388.3 348.3 383.2 346.5C378.1 344.6 374.4 343.7 370.7 349.3C367 354.9 356.4 367.3 353.1 371.1C349.9 374.8 346.6 375.3 341.1 372.5C308.5 356.2 287.1 343.4 265.6 306.5C259.9 296.7 271.3 297.4 281.9 276.2C283.7 272.5 282.8 269.3 281.4 266.5C280 263.7 268.9 236.4 264.3 225.3C259.8 214.5 255.2 216 251.8 215.8C248.6 215.6 244.9 215.6 241.2 215.6C237.5 215.6 231.5 217 226.4 222.5C221.3 228.1 207 241.5 207 268.8C207 296.1 226.9 322.5 229.6 326.2C232.4 329.9 268.7 385.9 324.4 410C359.6 425.2 373.4 426.5 391 423.9C401.7 422.3 423.8 410.5 428.4 397.5C433 384.5 433 373.4 431.6 371.1C430.3 368.6 426.6 367.2 421.1 364.5z"/>
+                            </svg>
+                            <span>Solicitar Socorro Rápido</span>
+                        </a>
+                        <a href="#orcamento" 
+                           class="w-full sm:w-auto bg-brand-light border border-slate-700 hover:border-brand-yellow hover:bg-brand-gray text-white font-extrabold text-lg px-8 py-4 rounded-xl flex items-center justify-center gap-2 transition-all duration-300 hover:-translate-y-1">
+                            <span>Solicitar Orçamento</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                            </svg>
+                        </a>
+                    </div>
+                    
+                    <!-- Real-time Status Indicators -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800/80 max-w-lg mx-auto lg:mx-0">
+                        <div class="flex flex-col">
+                            <span class="text-2xl sm:text-3xl font-extrabold text-brand-yellow font-sans">24h</span>
+                            <span class="text-xs text-slate-400 font-semibold tracking-wider uppercase mt-1">Sempre Online</span>
+                        </div>
+                        <div class="flex flex-col border-x border-slate-800">
+                            <span class="text-2xl sm:text-3xl font-extrabold text-brand-yellow font-sans">100%</span>
+                            <span class="text-xs text-slate-400 font-semibold tracking-wider uppercase mt-1">Seguro</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-2xl sm:text-3xl font-extrabold text-brand-yellow font-sans">Brasil</span>
+                            <span class="text-xs text-slate-400 font-semibold tracking-wider uppercase mt-1">Todo o País</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Banner/Artwork Mockup -->
+                <div class="lg:col-span-5 flex justify-center relative">
+                    <div class="relative w-full max-w-[340px] sm:max-w-[380px] rounded-3xl overflow-hidden shadow-2xl animate-float animate-glow border border-brand-yellow/10 bg-brand-gray">
+                        <img src="./dasdad.jpg" alt="Banner Carretos e Guincho 24h" class="w-full h-auto object-cover block">
+                        <!-- Custom dynamic floating card over the mockup -->
+                        <div class="absolute bottom-6 left-6 right-6 glass-card p-4 rounded-2xl flex items-center justify-between border border-brand-yellow/20">
+                            <div class="flex flex-col">
+                                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest leading-none">Chamar via WhatsApp</span>
+                                <span class="text-sm font-extrabold text-white mt-1">(11) 97516-7172</span>
+                            </div>
+                            <a href="https://api.whatsapp.com/send?phone=5511975167172&text=Ol%C3%A1%20Guincho%20Bueno!%20Fale%20comigo." 
+                               target="_blank"
+                               class="h-10 w-10 bg-brand-whatsapp hover:bg-brand-whatsapp-hover rounded-full flex items-center justify-center text-brand-dark transition-all duration-300">
+                                <svg class="w-5.5 h-5.5 fill-current" viewBox="0 0 640 640">
+                                    <path d="M476.9 161.1C435 119.1 379.2 96 319.9 96C197.5 96 97.9 195.6 97.9 318C97.9 357.1 108.1 395.3 127.5 429L96 544L213.7 513.1C246.1 530.8 282.6 540.1 319.8 540.1L319.9 540.1C442.2 540.1 544 440.5 544 318.1C544 258.8 518.8 203.1 476.9 161.1zM319.9 502.7C286.7 502.7 254.2 493.8 225.9 477L219.2 473L149.4 491.3L168 423.2L163.6 416.2C145.1 386.8 135.4 352.9 135.4 318C135.4 216.3 218.2 133.5 320 133.5C369.3 133.5 415.6 152.7 450.4 187.6C485.2 222.5 506.6 268.8 506.5 318.1C506.5 419.9 421.6 502.7 319.9 502.7zM421.1 364.5C415.6 361.7 388.3 348.3 383.2 346.5C378.1 344.6 374.4 343.7 370.7 349.3C367 354.9 356.4 367.3 353.1 371.1C349.9 374.8 346.6 375.3 341.1 372.5C308.5 356.2 287.1 343.4 265.6 306.5C259.9 296.7 271.3 297.4 281.9 276.2C283.7 272.5 282.8 269.3 281.4 266.5C280 263.7 268.9 236.4 264.3 225.3C259.8 214.5 255.2 216 251.8 215.8C248.6 215.6 244.9 215.6 241.2 215.6C237.5 215.6 231.5 217 226.4 222.5C221.3 228.1 207 241.5 207 268.8C207 296.1 226.9 322.5 229.6 326.2C232.4 329.9 268.7 385.9 324.4 410C359.6 425.2 373.4 426.5 391 423.9C401.7 422.3 423.8 410.5 428.4 397.5C433 384.5 433 373.4 431.6 371.1C430.3 368.6 426.6 367.2 421.1 364.5z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🛡️ BENEFITS / FEATURES SECTION -->
+    <section id="diferenciais" class="py-20 bg-brand-gray relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 scroll-animate">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Por Que Escolher a Guincho Bueno?</h2>
+                <div class="w-16 h-1 bg-brand-yellow mx-auto mt-4 rounded-full"></div>
+                <p class="text-slate-400 mt-4 text-base sm:text-lg">
+                    Trabalhamos com o compromisso de tirar você de situações difíceis com o máximo de agilidade, honestidade e segurança.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Benefit 1 -->
+                <div class="glass-card p-8 rounded-2xl flex flex-col gap-4 scroll-animate">
+                    <div class="h-12 w-12 rounded-xl bg-brand-yellow/10 flex items-center justify-center text-brand-yellow shadow-inner">
+                        <!-- Clock Icon SVG -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Disponibilidade 24h</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Pane no meio da noite? Pneu furado no feriado? Não importa o dia ou horário, nossa equipe está pronta para te socorrer.
+                    </p>
+                </div>
+
+                <!-- Benefit 2 -->
+                <div class="glass-card p-8 rounded-2xl flex flex-col gap-4 scroll-animate">
+                    <div class="h-12 w-12 rounded-xl bg-brand-yellow/10 flex items-center justify-center text-brand-yellow shadow-inner">
+                        <!-- Shield Icon SVG -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.57-.598-3.75h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Segurança Garantida</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Utilizamos equipamentos modernos e profissionais qualificados para garantir que seu veículo seja transportado sem nenhum risco.
+                    </p>
+                </div>
+
+                <!-- Benefit 3 -->
+                <div class="glass-card p-8 rounded-2xl flex flex-col gap-4 scroll-animate">
+                    <div class="h-12 w-12 rounded-xl bg-brand-yellow/10 flex items-center justify-center text-brand-yellow shadow-inner">
+                        <!-- Map Icon SVG -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Qualquer Lugar do BR</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Fazemos carretos, reboques urbanos e viagens interestaduais de longa distância, cobrindo todo o território nacional.
+                    </p>
+                </div>
+
+                <!-- Benefit 4 -->
+                <div class="glass-card p-8 rounded-2xl flex flex-col gap-4 scroll-animate">
+                    <div class="h-12 w-12 rounded-xl bg-brand-yellow/10 flex items-center justify-center text-brand-yellow shadow-inner">
+                        <!-- Truck Icon SVG -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125a1.125 1.125 0 001.125-1.125V9.75M8.25 18.75h8.25m-8.25-12h8.25M2 8.25h1.75M2 12h1.75M2 15.75h1.75" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Diversos Portes</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Possuímos estrutura capacitada para transportar de forma segura motocicletas, carros baixos, SUVs, vans e caminhões leves.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 📸 SERVICE GALLERY / OUR WORK SECTION -->
+    <section id="resgates" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 scroll-animate">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Nossa Frota e Serviços em Ação</h2>
+                <div class="w-16 h-1 bg-brand-yellow mx-auto mt-4 rounded-full"></div>
+                <p class="text-slate-400 mt-4 text-base sm:text-lg">
+                    Confira as fotos reais de alguns dos nossos resgates e transportes realizados com precisão.
+                </p>
+            </div>
+
+            <!-- Photos Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+                <!-- Photo 1 -->
+                <div class="glass-card overflow-hidden rounded-2xl group flex flex-col scroll-animate">
+                    <div class="relative overflow-hidden aspect-video bg-brand-dark flex items-center justify-center">
+                        <img src="./asfdaf.jpg" alt="Preparação de reboque de van branca" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-brand-dark/80 text-brand-yellow font-extrabold text-xs px-3.5 py-1.5 rounded-full border border-brand-yellow/30 uppercase tracking-wider">
+                            Em Embarque
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col gap-2">
+                        <h3 class="text-xl font-bold text-white">Atendimento a Vans e Utilitários</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Caminhão prancha moderno equipado com rampa móvel robusta e cintas de alta resistência. Facilidade no embarque de veículos de carga sem forçar a suspensão ou o para-choque.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Photo 2 -->
+                <div class="glass-card overflow-hidden rounded-2xl group flex flex-col scroll-animate">
+                    <div class="relative overflow-hidden aspect-video bg-brand-dark flex items-center justify-center">
+                        <img src="./image.jpg" alt="Van branca carregada com segurança no guincho azul" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-brand-dark/80 text-brand-yellow font-extrabold text-xs px-3.5 py-1.5 rounded-full border border-brand-yellow/30 uppercase tracking-wider">
+                            Pronto para Viagem
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col gap-2">
+                        <h3 class="text-xl font-bold text-white">Segurança em Longas Distâncias</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Veículo perfeitamente alinhado e fixado com travas de segurança de três pontos nas rodas. Pronto para viagem interestadual ou deslocamento em rodovias com estabilidade total.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Logo Banner Integration -->
+            <div class="mt-16 glass-card p-6 sm:p-10 rounded-3xl flex flex-col lg:flex-row items-center gap-8 border-brand-yellow/10 scroll-animate">
+                <div class="h-28 w-28 sm:h-36 sm:w-36 rounded-2xl bg-white overflow-hidden p-2 flex items-center justify-center shadow-lg shrink-0">
+                    <img src="./ChatGPT%20Image%201%20de%20jul.%20de%202026,%2015_29_53.png" alt="Guincho Bueno" class="h-full w-full object-contain">
+                </div>
+                <div class="flex-1 text-center lg:text-left flex flex-col gap-2">
+                    <h3 class="text-2xl font-extrabold text-white">Deseja um Orçamento Personalizado?</h3>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Nossa central está ativa agora! Fornecemos atendimento humanizado direto via WhatsApp. Clique ao lado, informe sua localização e receba o valor e o tempo estimado de chegada imediatamente.
+                    </p>
+                </div>
+                <a href="https://api.whatsapp.com/send?phone=5511975167172&text=Ol%C3%A1%20Guincho%20Bueno!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20agora." 
+                   target="_blank"
+                   id="gallery-cta-whatsapp"
+                   class="shrink-0 bg-brand-whatsapp hover:bg-brand-whatsapp-hover text-brand-dark font-extrabold text-base sm:text-lg px-8 py-3.5 rounded-xl flex items-center gap-2 shadow-lg transition-transform duration-300 hover:-translate-y-0.5">
+                    <svg class="w-5.5 h-5.5 fill-current" viewBox="0 0 640 640">
+                        <path d="M476.9 161.1C435 119.1 379.2 96 319.9 96C197.5 96 97.9 195.6 97.9 318C97.9 357.1 108.1 395.3 127.5 429L96 544L213.7 513.1C246.1 530.8 282.6 540.1 319.8 540.1L319.9 540.1C442.2 540.1 544 440.5 544 318.1C544 258.8 518.8 203.1 476.9 161.1zM319.9 502.7C286.7 502.7 254.2 493.8 225.9 477L219.2 473L149.4 491.3L168 423.2L163.6 416.2C145.1 386.8 135.4 352.9 135.4 318C135.4 216.3 218.2 133.5 320 133.5C369.3 133.5 415.6 152.7 450.4 187.6C485.2 222.5 506.6 268.8 506.5 318.1C506.5 419.9 421.6 502.7 319.9 502.7zM421.1 364.5C415.6 361.7 388.3 348.3 383.2 346.5C378.1 344.6 374.4 343.7 370.7 349.3C367 354.9 356.4 367.3 353.1 371.1C349.9 374.8 346.6 375.3 341.1 372.5C308.5 356.2 287.1 343.4 265.6 306.5C259.9 296.7 271.3 297.4 281.9 276.2C283.7 272.5 282.8 269.3 281.4 266.5C280 263.7 268.9 236.4 264.3 225.3C259.8 214.5 255.2 216 251.8 215.8C248.6 215.6 244.9 215.6 241.2 215.6C237.5 215.6 231.5 217 226.4 222.5C221.3 228.1 207 241.5 207 268.8C207 296.1 226.9 322.5 229.6 326.2C232.4 329.9 268.7 385.9 324.4 410C359.6 425.2 373.4 426.5 391 423.9C401.7 422.3 423.8 410.5 428.4 397.5C433 384.5 433 373.4 431.6 371.1C430.3 368.6 426.6 367.2 421.1 364.5z"/>
+                    </svg>
+                    <span>Solicitar por WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 📝 INTERACTIVE BUDGET FORM SECTION -->
+    <section id="orcamento" class="py-20 bg-brand-gray relative">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(250,204,21,0.06),transparent_50%)]"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
+            
+            <div class="text-center max-w-2xl mx-auto mb-12 scroll-animate">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Solicitar Orçamento Online</h2>
+                <div class="w-16 h-1 bg-brand-yellow mx-auto mt-4 rounded-full"></div>
+                <p class="text-slate-400 mt-4 text-sm sm:text-base">
+                    Preencha os dados abaixo para gerar a sua solicitação. Você será direcionado para o WhatsApp com todos os dados preenchidos automaticamente para agilizar seu atendimento.
+                </p>
+            </div>
+
+            <!-- Form Card -->
+            <div class="glass-card p-6 sm:p-10 rounded-3xl shadow-xl scroll-animate border-white/5">
+                <form id="orcamento-form" class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <!-- Vehicle Type -->
+                        <div class="flex flex-col gap-2">
+                            <label for="veiculo-tipo" class="text-sm font-bold text-slate-300">Veículo (Marca/Modelo/Tipo) *</label>
+                            <input type="text" id="veiculo-tipo" placeholder="Ex: Honda Civic" 
+                                   class="glass-input h-12 px-4 rounded-xl placeholder:text-slate-600" required>
+                        </div>
+
+                        <!-- Schedule/Urgency Option -->
+                        <div class="flex flex-col gap-2">
+                            <label for="agendamento-tipo" class="text-sm font-bold text-slate-300">Quando precisa do reboque? *</label>
+                            <select id="agendamento-tipo" class="glass-input h-12 px-4 rounded-xl text-slate-200" required>
+                                <option value="imediato" selected>🚨 URGENTE: Chamar agora (24h)</option>
+                                <option value="agendado">📅 Agendar data e horário específico</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Hidden Schedule Date & Time Row -->
+                    <div id="agendamento-detalhes" class="grid grid-cols-1 sm:grid-cols-2 gap-6 hidden transition-all duration-300">
+                        <div class="flex flex-col gap-2">
+                            <label for="agendamento-data" class="text-sm font-bold text-slate-300">Data de Agendamento *</label>
+                            <input type="date" id="agendamento-data" class="glass-input h-12 px-4 rounded-xl text-slate-200">
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label for="agendamento-hora" class="text-sm font-bold text-slate-300">Horário de Agendamento *</label>
+                            <input type="time" id="agendamento-hora" class="glass-input h-12 px-4 rounded-xl text-slate-200">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <!-- Origin Location -->
+                        <div class="flex flex-col gap-2">
+                            <label for="origem" class="text-sm font-bold text-slate-300">Origem (Onde está o veículo?) *</label>
+                            <input type="text" id="origem" placeholder="Ex: São Paulo - SP ou Nome do Local/Rodovia" 
+                                   class="glass-input h-12 px-4 rounded-xl placeholder:text-slate-600" required>
+                        </div>
+
+                        <!-- Destination Location -->
+                        <div class="flex flex-col gap-2">
+                            <label for="destino" class="text-sm font-bold text-slate-300">Destino (Para onde vai?) *</label>
+                            <input type="text" id="destino" placeholder="Ex: Campinas - SP ou endereço completo" 
+                                   class="glass-input h-12 px-4 rounded-xl placeholder:text-slate-600" required>
+                        </div>
+                    </div>
+
+                    <!-- Additional details -->
+                    <div class="flex flex-col gap-2">
+                        <label for="observacoes" class="text-sm font-bold text-slate-300">Observações / Estado do Veículo (Opcional)</label>
+                        <textarea id="observacoes" rows="3" placeholder="Ex: Roda dianteira travada, pane elétrica, câmbio travado, veículo sem chave..." 
+                                  class="glass-input p-4 rounded-xl resize-none placeholder:text-slate-600"></textarea>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" 
+                            id="submit-btn"
+                            class="w-full h-14 bg-brand-whatsapp hover:bg-brand-whatsapp-hover text-brand-dark font-extrabold text-lg rounded-xl flex items-center justify-center gap-3 shadow-lg shadow-brand-whatsapp/15 transition-all duration-300 hover:-translate-y-0.5 cursor-pointer">
+                        <svg class="w-6 h-6 fill-current" viewBox="0 0 640 640">
+                            <path d="M476.9 161.1C435 119.1 379.2 96 319.9 96C197.5 96 97.9 195.6 97.9 318C97.9 357.1 108.1 395.3 127.5 429L96 544L213.7 513.1C246.1 530.8 282.6 540.1 319.8 540.1L319.9 540.1C442.2 540.1 544 440.5 544 318.1C544 258.8 518.8 203.1 476.9 161.1zM319.9 502.7C286.7 502.7 254.2 493.8 225.9 477L219.2 473L149.4 491.3L168 423.2L163.6 416.2C145.1 386.8 135.4 352.9 135.4 318C135.4 216.3 218.2 133.5 320 133.5C369.3 133.5 415.6 152.7 450.4 187.6C485.2 222.5 506.6 268.8 506.5 318.1C506.5 419.9 421.6 502.7 319.9 502.7zM421.1 364.5C415.6 361.7 388.3 348.3 383.2 346.5C378.1 344.6 374.4 343.7 370.7 349.3C367 354.9 356.4 367.3 353.1 371.1C349.9 374.8 346.6 375.3 341.1 372.5C308.5 356.2 287.1 343.4 265.6 306.5C259.9 296.7 271.3 297.4 281.9 276.2C283.7 272.5 282.8 269.3 281.4 266.5C280 263.7 268.9 236.4 264.3 225.3C259.8 214.5 255.2 216 251.8 215.8C248.6 215.6 244.9 215.6 241.2 215.6C237.5 215.6 231.5 217 226.4 222.5C221.3 228.1 207 241.5 207 268.8C207 296.1 226.9 322.5 229.6 326.2C232.4 329.9 268.7 385.9 324.4 410C359.6 425.2 373.4 426.5 391 423.9C401.7 422.3 423.8 410.5 428.4 397.5C433 384.5 433 373.4 431.6 371.1C430.3 368.6 426.6 367.2 421.1 364.5z"/>
+                        </svg>
+                        <span>Enviar Solicitação via WhatsApp</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ❓ FAQ ACCORDION SECTION -->
+    <section id="faq" class="py-20 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
+            
+            <div class="text-center max-w-2xl mx-auto mb-16 scroll-animate">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Dúvidas Frequentes</h2>
+                <div class="w-16 h-1 bg-brand-yellow mx-auto mt-4 rounded-full"></div>
+                <p class="text-slate-400 mt-4 text-sm sm:text-base">
+                    Esclareça abaixo as principais dúvidas sobre os nossos serviços de reboque e guincho.
+                </p>
+            </div>
+
+            <!-- FAQ Items Container -->
+            <div class="space-y-4">
+                <!-- FAQ 1 -->
+                <div class="faq-item glass-card rounded-2xl overflow-hidden scroll-animate">
+                    <button class="faq-question w-full text-left p-6 flex items-center justify-between font-bold text-white text-base sm:text-lg focus:outline-none select-none cursor-pointer">
+                        <span>Como funciona o orçamento para viagens de longa distância (Interestadual)?</span>
+                        <svg class="faq-arrow w-5 h-5 text-brand-yellow transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                        </svg>
+                    </button>
+                    <div class="faq-answer hidden p-6 pt-0 border-t border-white/5 text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Calculamos com base na distância rodada em quilômetros (km), pedágios no trajeto e o tipo de veículo transportado. Conseguimos preços competitivos devido à nossa ampla malha de retorno em todo o Brasil. Solicite uma simulação informando origem e destino.
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item glass-card rounded-2xl overflow-hidden scroll-animate">
+                    <button class="faq-question w-full text-left p-6 flex items-center justify-between font-bold text-white text-base sm:text-lg focus:outline-none select-none cursor-pointer">
+                        <span>Quais são os tipos de veículos que vocês conseguem transportar?</span>
+                        <svg class="faq-arrow w-5 h-5 text-brand-yellow transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                        </svg>
+                    </button>
+                    <div class="faq-answer hidden p-6 pt-0 border-t border-white/5 text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Nossa frota prancha está preparada para reboque de carros de passeio comuns, motocicletas de qualquer cilindrada, SUVs, vans escolares/de passageiros, furgões e utilitários em geral, além de pequenas cargas ou carretos industriais.
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-item glass-card rounded-2xl overflow-hidden scroll-animate">
+                    <button class="faq-question w-full text-left p-6 flex items-center justify-between font-bold text-white text-base sm:text-lg focus:outline-none select-none cursor-pointer">
+                        <span>Qual o tempo médio de chegada em caso de emergência (socorro 24h)?</span>
+                        <svg class="faq-arrow w-5 h-5 text-brand-yellow transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                        </svg>
+                    </button>
+                    <div class="faq-answer hidden p-6 pt-0 border-t border-white/5 text-slate-300 text-sm sm:text-base leading-relaxed">
+                        O tempo médio estimado para grandes centros urbanos e rodovias principais varia entre 25 a 45 minutos, a depender do trânsito e condições climáticas. Nossa central informa o tempo de chegada exato assim que recebemos sua localização via WhatsApp.
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="faq-item glass-card rounded-2xl overflow-hidden scroll-animate">
+                    <button class="faq-question w-full text-left p-6 flex items-center justify-between font-bold text-white text-base sm:text-lg focus:outline-none select-none cursor-pointer">
+                        <span>Quais as formas de pagamento aceitas?</span>
+                        <svg class="faq-arrow w-5 h-5 text-brand-yellow transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                        </svg>
+                    </button>
+                    <div class="faq-answer hidden p-6 pt-0 border-t border-white/5 text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Aceitamos Pix, cartões de crédito e débito (com possibilidade de parcelamento nas principais bandeiras) e dinheiro. O pagamento pode ser realizado diretamente no local do resgate com o motorista ou de forma antecipada para transporte agendado.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 📞 BOTTOM CALL-TO-ACTION BANNER -->
+    <section class="py-16 bg-brand-gray relative border-t border-white/5">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center flex flex-col gap-6 items-center">
+            <h2 class="text-3xl sm:text-4.5xl font-extrabold text-white">Não Fique na Mão! Ligue Agora Para Nós</h2>
+            <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+                Central de atendimento ágil 24h. Temos sempre um profissional pronto para te resgatar em qualquer estrada ou cidade.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 mt-2 w-full justify-center items-center">
+                <a href="https://api.whatsapp.com/send?phone=5511975167172&text=Ol%C3%A1%20Guincho%20Bueno!%20Preciso%20de%20um%20guincho%20urgente." 
+                   target="_blank"
+                   id="bottom-cta-whatsapp"
+                   class="w-full sm:w-auto bg-brand-whatsapp hover:bg-brand-whatsapp-hover text-brand-dark font-extrabold text-lg px-10 py-4 rounded-xl flex items-center justify-center gap-3 shadow-lg transition-transform duration-300 hover:-translate-y-0.5">
+                    <svg class="w-6 h-6 fill-current" viewBox="0 0 640 640">
+                        <path d="M476.9 161.1C435 119.1 379.2 96 319.9 96C197.5 96 97.9 195.6 97.9 318C97.9 357.1 108.1 395.3 127.5 429L96 544L213.7 513.1C246.1 530.8 282.6 540.1 319.8 540.1L319.9 540.1C442.2 540.1 544 440.5 544 318.1C544 258.8 518.8 203.1 476.9 161.1zM319.9 502.7C286.7 502.7 254.2 493.8 225.9 477L219.2 473L149.4 491.3L168 423.2L163.6 416.2C145.1 386.8 135.4 352.9 135.4 318C135.4 216.3 218.2 133.5 320 133.5C369.3 133.5 415.6 152.7 450.4 187.6C485.2 222.5 506.6 268.8 506.5 318.1C506.5 419.9 421.6 502.7 319.9 502.7zM421.1 364.5C415.6 361.7 388.3 348.3 383.2 346.5C378.1 344.6 374.4 343.7 370.7 349.3C367 354.9 356.4 367.3 353.1 371.1C349.9 374.8 346.6 375.3 341.1 372.5C308.5 356.2 287.1 343.4 265.6 306.5C259.9 296.7 271.3 297.4 281.9 276.2C283.7 272.5 282.8 269.3 281.4 266.5C280 263.7 268.9 236.4 264.3 225.3C259.8 214.5 255.2 216 251.8 215.8C248.6 215.6 244.9 215.6 241.2 215.6C237.5 215.6 231.5 217 226.4 222.5C221.3 228.1 207 241.5 207 268.8C207 296.1 226.9 322.5 229.6 326.2C232.4 329.9 268.7 385.9 324.4 410C359.6 425.2 373.4 426.5 391 423.9C401.7 422.3 423.8 410.5 428.4 397.5C433 384.5 433 373.4 431.6 371.1C430.3 368.6 426.6 367.2 421.1 364.5z"/>
+                    </svg>
+                    <span>Falar com Atendimento (11) 97516-7172</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🌐 FOOTER -->
+    <footer class="bg-brand-dark py-12 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Branding Info -->
+                <div class="md:col-span-2 flex flex-col gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="h-10 w-10 rounded-lg bg-white overflow-hidden p-0.5 flex items-center justify-center">
+                            <img src="./ChatGPT%20Image%201%20de%20jul.%20de%202026,%2015_29_53.png" alt="Guincho Bueno" class="h-full w-full object-contain">
+                        </div>
+                        <span class="text-lg font-extrabold tracking-wider text-brand-yellow font-sans uppercase">Guincho Bueno</span>
+                    </div>
+                    <p class="text-slate-400 text-sm max-w-sm leading-relaxed">
+                        Sua solução de reboque, guincho prancha e carretos 24 horas por dia. Atendimento ágil e seguro de qualquer ponto de origem para qualquer destino do Brasil.
+                    </p>
+                </div>
+                
+                <!-- Navigation links -->
+                <div class="flex flex-col gap-3">
+                    <h4 class="text-white font-extrabold text-sm uppercase tracking-wider">Acesso Rápido</h4>
+                    <a href="#inicio" class="text-slate-400 text-sm hover:text-brand-yellow transition-colors">Início</a>
+                    <a href="#diferenciais" class="text-slate-400 text-sm hover:text-brand-yellow transition-colors">Diferenciais</a>
+                    <a href="#resgates" class="text-slate-400 text-sm hover:text-brand-yellow transition-colors">Galeria</a>
+                    <a href="#orcamento" class="text-slate-400 text-sm hover:text-brand-yellow transition-colors">Orçamento</a>
+                </div>
+
+                <!-- Contact details -->
+                <div class="flex flex-col gap-3">
+                    <h4 class="text-white font-extrabold text-sm uppercase tracking-wider">Contatos</h4>
+                    <span class="text-slate-400 text-sm">📞 WhatsApp: (11) 97516-7172</span>
+                    <span class="text-slate-400 text-sm">📍 São Paulo - SP / Atendimento Nacional</span>
+                    <span class="text-slate-400 text-sm">🕒 Atendimento: 24 Horas / 7 dias</span>
+                </div>
+            </div>
+            
+            <div class="mt-8 pt-8 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+                <span>&copy; 2026 Guincho Bueno. Todos os direitos reservados.</span>
+                <span>Desenvolvido com excelência e segurança.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 🟢 FLOATING WHATSAPP BUTTON -->
+    <a href="https://api.whatsapp.com/send?phone=5511975167172&text=Ol%C3%A1%20Guincho%20Bueno!%20Estou%20precisando%20de%20um%20guincho%20agora." 
+       target="_blank"
+       id="floating-whatsapp"
+       class="fixed bottom-6 right-6 z-50 h-16 w-16 bg-brand-whatsapp hover:bg-brand-whatsapp-hover rounded-full flex items-center justify-center text-brand-dark shadow-2xl transition-transform duration-300 hover:scale-110 active:scale-95 animate-bounce-slow"
+       title="Chamar Guincho no WhatsApp">
+        <svg class="w-9 h-9 fill-current" viewBox="0 0 640 640">
+            <path d="M476.9 161.1C435 119.1 379.2 96 319.9 96C197.5 96 97.9 195.6 97.9 318C97.9 357.1 108.1 395.3 127.5 429L96 544L213.7 513.1C246.1 530.8 282.6 540.1 319.8 540.1L319.9 540.1C442.2 540.1 544 440.5 544 318.1C544 258.8 518.8 203.1 476.9 161.1zM319.9 502.7C286.7 502.7 254.2 493.8 225.9 477L219.2 473L149.4 491.3L168 423.2L163.6 416.2C145.1 386.8 135.4 352.9 135.4 318C135.4 216.3 218.2 133.5 320 133.5C369.3 133.5 415.6 152.7 450.4 187.6C485.2 222.5 506.6 268.8 506.5 318.1C506.5 419.9 421.6 502.7 319.9 502.7zM421.1 364.5C415.6 361.7 388.3 348.3 383.2 346.5C378.1 344.6 374.4 343.7 370.7 349.3C367 354.9 356.4 367.3 353.1 371.1C349.9 374.8 346.6 375.3 341.1 372.5C308.5 356.2 287.1 343.4 265.6 306.5C259.9 296.7 271.3 297.4 281.9 276.2C283.7 272.5 282.8 269.3 281.4 266.5C280 263.7 268.9 236.4 264.3 225.3C259.8 214.5 255.2 216 251.8 215.8C248.6 215.6 244.9 215.6 241.2 215.6C237.5 215.6 231.5 217 226.4 222.5C221.3 228.1 207 241.5 207 268.8C207 296.1 226.9 322.5 229.6 326.2C232.4 329.9 268.7 385.9 324.4 410C359.6 425.2 373.4 426.5 391 423.9C401.7 422.3 423.8 410.5 428.4 397.5C433 384.5 433 373.4 431.6 371.1C430.3 368.6 426.6 367.2 421.1 364.5z"/>
+        </svg>
+    </a>
+
+    <!-- App Script -->
+    <script src="./app.js"></script>
+</body>
+</html>
